@@ -12,6 +12,7 @@ from kiem_cabin import nap_lo
 from review_store import load_flags
 from spot_check import samples, audit_rows, summary, PENDING, MISSED, CLEAN
 from streamlit.testing.v1 import AppTest
+from test_review import link_dir
 
 
 class SpotCheckTest(unittest.TestCase):
@@ -53,7 +54,7 @@ class SpotCheckTest(unittest.TestCase):
             root = Path(tmp)
             for sub in ("src","ket-qua"):
                 (root/sub).mkdir()
-            (root/"lo").symlink_to(ROOT/"lo")
+            link_dir(root/"lo", ROOT/"lo")
             report = "ket-qua/report_CAB-B01.csv"
             shutil.copy(ROOT/report,root/report)
             app = root/"src/kiem_duyet.py"
@@ -68,7 +69,7 @@ class SpotCheckTest(unittest.TestCase):
             next(b for b in ui.button if b.label=="Lưu mẫu").click().run()
             next(b for b in ui.button if b.label=="Xuất spot_check.csv").click().run()
             self.assertFalse(ui.exception)
-            with (root/"ket-qua/spot_check.csv").open() as f:
+            with (root/"ket-qua/spot_check.csv").open(encoding="utf-8") as f:
                 rows=list(csv.DictReader(f))
             self.assertEqual(sum(r["quyet_dinh"]==CLEAN for r in rows),1)
             self.assertTrue((root/rows[0]["anh"]).is_file())

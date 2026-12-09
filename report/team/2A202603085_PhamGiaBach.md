@@ -8,6 +8,8 @@
 
 Em được phân công tổng hợp thống kê và rà soát báo cáo Ô 4, phối hợp kiểm chéo với Chi. Phần việc gồm kiểm tra định danh, consent và chia tập; đối chiếu thời lượng, biên sự kiện, MAR, tọa độ landmark; phân tích mask trùng, mask phủ tay, belt thiếu căn cứ và ghế trẻ em. Em cần đối chiếu số liệu giữa report, issue list, spot check và báo cáo nhóm; kiểm tra các cờ cùng nguyên nhân và căn cứ quyết định Rework.
 
+Bằng chứng phân công của em là cột người xử lý trong bảng issue và người kiểm trong bảng SP bên dưới. Nhánh hồ sơ ban đầu có kế hoạch giao Bài 3/pose cho em. Lịch sử các nhánh được đối chiếu chưa có commit của em triển khai TODO-5/7.
+
 **Khối lượng được phân công:** 19 cờ QC và 5 mẫu ngoài cờ, tổng cộng **24 mục**. Theo danh sách kết quả có MJ hỗ trợ, 16 cờ được ghi nhận là lỗi thật, 3 cờ nhầm; 3/5 mẫu ngoài cờ có lỗi ghi nhận và 2/5 mẫu không phát hiện lỗi. Đây là kết quả ghi nhận theo phân công, không phải xác nhận rằng em đã kiểm độc lập toàn bộ các mục.
 
 **Cờ QC theo phần:**

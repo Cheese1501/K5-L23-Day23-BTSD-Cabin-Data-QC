@@ -8,6 +8,8 @@
 
 Em được phân công kiểm thử công cụ, rà soát hồ sơ nộp và phối hợp kiểm chéo với Quyền. Phần việc gồm đối chiếu phiếu đồng ý, định danh và chia tập; kiểm tra thời lượng và biên sự kiện, ID landmark trùng, điểm nhảy; rà pose thiếu, vị trí ghế và box trẻ. Em cần kiểm tra khả năng mở ảnh/frame, lưu quyết định, xuất CSV, minh chứng và rà soát prompt AI cùng các thành phần hồ sơ trước khi nộp.
 
+Bảng issue và bảng SP bên dưới ghi nhận các mục em phụ trách. Kế hoạch cũ giao phần mask cho em. Lịch sử các nhánh được đối chiếu chưa có commit của em triển khai TODO-6. Chi ghi kết quả thử trên Windows ở commit 223e4ab.
+
 **Khối lượng được phân công:** 18 cờ QC và 5 mẫu ngoài cờ, tổng cộng **23 mục**. Theo danh sách kết quả có MJ hỗ trợ, 17 cờ được ghi nhận là lỗi thật, 1 cờ nhầm; 3/5 mẫu ngoài cờ có lỗi ghi nhận và 2/5 mẫu không phát hiện lỗi. Đây là kết quả ghi nhận theo phân công, không phải xác nhận rằng em đã kiểm độc lập toàn bộ các mục.
 
 **Cờ QC theo phần:**

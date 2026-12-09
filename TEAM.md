@@ -6,14 +6,14 @@
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
-| 2A202603082 | Hoàng Quảng Quyền | Xây dựng công cụ QC, kiểm duyệt 19 cờ | Mạnh |
-| 2A20260   3172 | Hoàng Kim Chi | Kiểm duyệt 19 cờ, rà soát guideline và minh chứng | Bách |
-| 2A202603085 | Phạm Gia Bách | Kiểm duyệt 19 cờ, tổng hợp thống kê và báo cáo | Chi |
-| 2A202603092 | Hồ Đăng Mạnh | Kiểm duyệt 18 cờ, kiểm thử và rà soát hồ sơ | Quyền |
+| 2A202603082 | Hoàng Quang Quyền | Tích hợp engine, công cụ duyệt và lấy mẫu. Phân công cuối: 19 cờ + 5 mẫu ngoài cờ | Mạnh |
+| 2A202603172 | Hoàng Kim Chi | Đã rà TODO-1/2, đối chiếu riêng 29 cờ hồ sơ, sửa và thử công cụ trên Windows, viết phần hồ sơ Ô 4. Phân công cuối: 19 cờ + 5 mẫu ngoài cờ | Bách |
+| 2A202603085 | Phạm Gia Bách | Được giao đối chiếu thống kê và tổng hợp Ô 4. Phân công cuối: 19 cờ + 5 mẫu ngoài cờ | Chi |
+| 2A202603092 | Hồ Đăng Mạnh | Được giao kiểm thử và soát hồ sơ nộp. Phân công cuối: 18 cờ + 5 mẫu ngoài cờ | Quyền |
 
 | Việc | Người phụ trách | Bằng chứng |
 | --- | --- | --- |
-| Setup và tích hợp script | Quyền | `src/kiem_cabin.py`, `src/kiem_duyet.py` |
+| Setup và tích hợp script | Quyền (engine và công cụ), Chi (Windows) | `src/kiem_cabin.py`, `src/kiem_duyet.py` |
 | Đối chiếu cờ DMS, OMS và hồ sơ | Cả nhóm | `ket-qua/issue_list.csv` |
-| Tổng hợp Ô 4 và quyết định lô | Bách, Quyền | `report/team/group_report.md` |
+| Tổng hợp Ô 4 và quyết định lô | Bách, Quyền (phân công tổng hợp), Chi (bản rà hồ sơ) | `report/team/group_report.md` |
 | Soát fork và hồ sơ nộp | Mạnh, Chi | `ket-qua/`, `report/team/` |

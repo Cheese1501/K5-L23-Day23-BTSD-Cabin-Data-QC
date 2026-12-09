@@ -81,6 +81,19 @@ I-005 có ảnh PNG đính kèm. Trên ảnh 0003, cả #15 và #18 đều ghi S
 
 [Ảnh minh chứng I-005](../../ket-qua/issue/I-005-8ff989320ecc-14919011efea2771.png)
 
+**Đối chiếu hồ sơ độc lập của Chi.** Trong bản rà trước tích hợp, Chi kiểm 354 dòng manifest (6 ghi chú có nội dung), 56 phiếu, 110 người và đếm lại 15 ô ma trận. Chi ghi nhận 29/29 cờ hồ sơ đúng và chưa thấy lỗi bổ sung trong phạm vi các bảng đã rà. Theo cách gộp theo phiếu của Chi, 29 cờ tương ứng 18 vấn đề riêng biệt. C021 ảnh hưởng 5 clip, C026 ảnh hưởng 5 clip và C045 ảnh hưởng 4 clip. Cờ hồ sơ vẫn chỉ chiếm 29 trong tổng 75. Lượt rà toàn bảng này cũng tách riêng với 5 hồ sơ trong 20 mẫu seed 23. [Bản Ô 4 của Chi trên nhánh hồ sơ](https://github.com/Cheese1501/K5-L23-Day23-BTSD-Cabin-Data-QC/blob/5af12977f2887bd92b6dc13c2afaf86546500917/report/team/group_report.md)
+
+Nhóm em ghép hai bảng theo phần, đối tượng, vị trí và quy tắc. Cả 29 dòng khớp mã issue và quyết định. Cột bằng chứng khác câu chữ ở cả 29 dòng. Các điểm cần giữ hoặc xác nhận khi xử lý được liệt kê dưới đây.
+
+| Issue trong hai bảng | Khác biệt và việc cần xác nhận |
+|---|---|
+| I-001, I-002, I-056–I-058 | Chi ghi khóa nguồn hoặc chuỗi định danh cụ thể. Bản nhóm lược chi tiết nhạy cảm. Tra bảng gốc khi sửa, tránh lặp lại dữ liệu định danh trong hồ sơ nộp. |
+| I-008, I-022 | Chi bổ sung ghi chú phiếu gửi sau hoặc đồng ý miệng. Hai dòng cùng thiếu mã phiếu cho dữ liệu real. |
+| I-009/010/014/016/023, I-011/013/018/020, I-015/017/019/021/024 | Chi bổ sung người, số clip dùng chung và ngày rút của C021. Xác nhận phạm vi xử lý cả nhóm clip. Chi đề xuất xóa dữ liệu đã rút; bản nhóm yêu cầu cách ly trước và xác minh quy trình xử lý. |
+| I-012 | Chi xác định C002 là phiếu hiệu lực của P002. Cần xác minh người trong clip trước khi đổi liên kết từ C001. |
+| I-025–I-028 | Ba mẫu synthetic đều nằm ở test. Chi đề xuất đưa về train; nhóm cần chốt tập đích. Với P002, Chi liệt kê 1 clip train và 5 clip test; bản nhóm dẫn một clip mỗi tập. Chốt tập đích cho toàn bộ P002. |
+| I-029–I-031 | Hai bảng ghi cùng số clip 7, 0, 8 trên mục tiêu 10. Chi dẫn mục tiêu và phép đếm, nhóm dẫn khóa nối bảng. Cần tính lại sau khi cách ly dữ liệu. |
+
 ### 2.2. Kiểm tra mẫu ngoài cờ — False Negative Audit
 
 Để đánh giá khả năng bỏ lọt lỗi của QC Engine, nhóm em bổ sung chức năng **Kiểm tra ngoài cờ** vào Human Verification Tool.

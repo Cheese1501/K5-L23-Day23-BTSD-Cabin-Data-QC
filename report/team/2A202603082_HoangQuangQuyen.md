@@ -8,6 +8,8 @@
 
 Em phụ trách xây dựng và tích hợp QC Engine, chạy baseline và đánh giá trên CAB-L01. Kết quả của nhóm đối với các lỗi bắt buộc: precision 26,7% → 96,3%, recall 30,8% → 100% và điểm script 0/40 → 40/40. Em phát triển công cụ Human Verification để hiển thị ảnh/frame, overlay, annotation và hồ sơ; hỗ trợ lưu quyết định, xuất CSV và bổ sung tab kiểm tra ngoài cờ. Công cụ có kết quả kiểm thử 27/27 theo báo cáo kiểm thử của nhóm. Em phối hợp phân công, tổng hợp issue và báo cáo Ô 4.
 
+Các commit 605c3c7 và 1c7553a ghi nhận phần engine, công cụ và test trên nhánh của em. Commit 29f0e62 bổ sung luồng ngoài cờ và hồ sơ nộp. Phần sửa xuất CSV trên Windows và lượt rà riêng 29 cờ hồ sơ do Chi đóng góp.
+
 **Khối lượng được phân công:** 19 cờ QC và 5 mẫu ngoài cờ, tổng cộng **24 mục**. Theo danh sách kết quả có MJ hỗ trợ, 17 cờ được ghi nhận là lỗi thật, 2 cờ nhầm; 3/5 mẫu ngoài cờ có lỗi ghi nhận và 2/5 mẫu không phát hiện lỗi. Đây là kết quả ghi nhận theo phân công, không phải xác nhận rằng em đã kiểm độc lập toàn bộ các mục.
 
 **Cờ QC theo phần:**
