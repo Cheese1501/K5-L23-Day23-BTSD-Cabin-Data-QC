@@ -129,3 +129,7 @@ Mở [ứng dụng local](http://127.0.0.1:8501). Sau khi cài thư viện, ứn
 4. **Xuất issue_list.csv** ghi lại `ket-qua/issue_list.csv` theo header của mẫu trường. Mỗi cờ có quyết định **Lỗi thật** hoặc **Cờ nhầm** kèm đủ thông tin được xuất một dòng. Quyết định **Cần xem thêm** được lưu trong hàng đợi. Hai bộ đếm theo dõi mốc 20 cờ và toàn bộ OMS mức cao, kể cả khi đang lọc. Có thể xuất tiến độ giữa chừng và xuất lại sau khi sửa.
 
 Chạy bộ kiểm thử bằng `.venv/bin/python -m unittest discover -s tests -v`. Kiểm thử thao tác duyệt, đính kèm và xuất CSV sử dụng thư mục tạm riêng.
+
+Trong tab **Kiểm tra ngoài cờ**, chọn mã mẫu có tên người được phân công. Seed 23 cố định 5 ảnh OMS, 10 frame DMS và 5 dòng manifest. DMS loại cả clip nếu có cờ cấp clip, đồng thời loại mỗi đoạn bị cờ cùng 3 frame ở hai đầu. Hồ sơ loại tệp bị cờ, các dòng liên quan qua người hoặc phiếu và ô ma trận bị cờ. Với mẫu DMS, video cung cấp ngữ cảnh và ảnh trích luôn giữ đúng frame được phân công. Bật/tắt lớp nhãn để đối chiếu với ảnh gốc.
+
+Bấm **Lưu mẫu** trước khi chuyển mẫu. Tiến độ nằm trong `local/spot_check/` trên máy đang dùng. Chọn đính kèm khi lưu để xuất ảnh đang xem vào `ket-qua/spot_check/`. Nút **Xuất spot_check.csv** ghi đủ 20 mã mẫu vào `ket-qua/spot_check.csv`. Khi làm trên bốn máy, mỗi thành viên giữ bản xuất riêng và nhóm ghép các dòng do người tương ứng phụ trách theo mã mẫu. Bảng tổng hợp trong tab phản ánh tiến độ trên máy hiện tại.

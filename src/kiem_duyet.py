@@ -7,6 +7,7 @@ from PIL import Image
 
 from cabin_chuan import FPS, ear_mat, mar
 from kiem_cabin import nap_lo, visible_face
+from spot_check import audit_ui
 from review_store import FINAL, STATUSES, Reviews, dossier, high_oms, load_flags, progress
 from xem import doc_frame, render_dms, render_oms
 
@@ -26,7 +27,7 @@ def annotated_frame(video, frame, _row, _points):
     return render_dms(doc_frame(video, frame), _row, _points)
 
 
-def display_dms(lot, flag):
+def display_dms(lot, flag, fixed=False):
     clip = flag["doi_tuong"]
     rows = {int(r["frame"]): r for r in lot["frames"][clip]}
     indices = sorted(rows)
@@ -35,13 +36,14 @@ def display_dms(lot, flag):
     pos = flag["vi_tri"]
     start = int(pos.split("-")[0]) if pos else indices[0]
     default = min(indices, key=lambda n: abs(n-start))
-    frame = st.select_slider("Frame kiểm tra", options=indices, value=default,
+    frame = default if fixed else st.select_slider("Frame kiểm tra", options=indices, value=default,
                              key=f"frame-{flag['key']}")
     video = LOT / "dms/video" / f"{clip}.mp4"
     st.video(str(video), start_time=frame // FPS)
     row, points = rows[frame], lot["diem"].get((clip, frame), [])
-    image = annotated_frame(str(video), frame, row, points)
-    st.image(image, caption=f"{clip} · frame {frame} · box mặt và landmark theo ảnh")
+    overlay = not fixed or st.toggle("Hiện landmark", True, key="overlay-"+flag["key"])
+    image = annotated_frame(str(video), frame, row, points) if overlay else doc_frame(video, frame)
+    st.image(image, caption=f"{clip} · frame {frame}")
     groups = sorted({p["group"] for p in points})
     values = []
     for group in groups:
@@ -62,15 +64,17 @@ def display_dms(lot, flag):
 
 def display_oms(lot, flag):
     img = int(flag["doi_tuong"])
-    focus = {int(n) for n in flag["vi_tri"].removeprefix("ann=").split(";")}
+    focus = {int(n) for n in flag["vi_tri"].removeprefix("ann=").split(";") if n}
     info = next(i for i in lot["coco"]["images"] if i["id"] == img)
     path = LOT / "oms/anh" / info["file_name"]
     anns = lot["anh"][img]
     pose = {a["id"]: list(lot["pose"][a["id"]].values()) for a in anns if a["id"] in lot["pose"]}
-    overlay = st.toggle("Hiện nhãn trên ảnh", value=True)
+    overlay = st.toggle("Hiện nhãn trên ảnh", value=True, key="overlay-"+flag["key"])
     if overlay:
         image = render_oms(path, anns, lot["ten_lop"], pose, lot["vung_ghe"], focus)
-        caption = "Viền trắng đánh dấu annotation của cờ. Khung xanh nhạt là vùng ghế."
+        caption = "Khung xanh nhạt là vùng ghế."
+        if focus:
+            caption += " Viền trắng đánh dấu annotation của cờ."
     else:
         with Image.open(path) as source:
             image = source.convert("RGB")
@@ -78,7 +82,7 @@ def display_oms(lot, flag):
     st.image(image, caption=f"{info['file_name']} · {flag['vi_tri']} · {caption}")
     with st.expander("Annotation và điểm pose liên quan"):
         for a in anns:
-            if a["id"] in focus:
+            if not focus or a["id"] in focus:
                 st.json(a)
                 if a["id"] in pose:
                     st.dataframe(pose[a["id"]], hide_index=True)
@@ -132,6 +136,14 @@ def main():
     st.set_page_config(page_title="Kiểm duyệt cabin", layout="wide")
     st.title("Kiểm duyệt CAB-B01")
     flags = load_flags(ROOT / "ket-qua/report_CAB-B01.csv")
+    review, audit = st.tabs(["Kiểm duyệt cờ", "Kiểm tra ngoài cờ"])
+    with review:
+        flagged_reviews(flags)
+    with audit:
+        audit_ui(ROOT, load_lot(str(LOT)), flags, display_oms, display_dms)
+
+
+def flagged_reviews(flags):
     store = Reviews(ROOT)
     saved = store.read()
     statuses = {f["key"]:store.status(saved.get(f["key"], {})) for f in flags}
