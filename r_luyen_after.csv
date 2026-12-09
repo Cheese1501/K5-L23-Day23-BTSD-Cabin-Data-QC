@@ -1,0 +1,51 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,cab_2006.mp4,ghi_chu,danh_tinh_gps,cao,Ô 2,Cặp tọa độ GPS
+hoso,Le_Thi_Hoa_dms02.mp4,file,danh_tinh_ten,cao,Ô 2,Mẫu tên riêng
+dms,cab_9003,100-239,end_nho_hon_start,cao,DMS,dòng 5: end < start
+dms,cab_9004,48-53,su_kien_qua_ngan,cao,DMS,"dòng 6: eyes_closed 6 frame; eye kỳ vọng closed, quan sát {'half': 2, 'closed': 3, 'open': 1}"
+oms,2,ann=10;13,trung_ghe,cao,Bài 1,"ghế S3: ['adult', 'adult']"
+oms,5,ann=29,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,6,ann=32,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+hoso,cab_2018.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C012: trang_thai
+hoso,cab_2030.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C015: lien_he
+hoso,cab_2046.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C012: trang_thai
+hoso,cab_2048.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C015: lien_he
+hoso,cab_2062.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C015: lien_he
+hoso,cab_2071.mp4,consent_id,thieu_phieu,cao,Ô 2,Thiếu mã phiếu
+hoso,cab_2092.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C012: trang_thai
+hoso,cab_2094.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C012: trang_thai
+hoso,cab_2097.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C012: trang_thai
+hoso,cab_2115.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C015: lien_he
+hoso,cab_2119.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Kiểm tra C012: trang_thai
+hoso,syn_0001.png,split,synth_trong_test,cao,Ô 3,Synthetic nằm trong test
+hoso,syn_0002.png,split,synth_trong_test,cao,Ô 3,Synthetic nằm trong test
+hoso,P003,split,ro_ri_nguoi,cao,Ô 3,"test, train"
+hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,0 clip thật / mục tiêu 5
+hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,3 clip thật / mục tiêu 5
+hoso,ma_tran,khong|ham,o_thieu,tb,Ô 1,0 clip thật / mục tiêu 5
+dms,cab_9001,156-213,su_kien_vs_frame,tb,DMS,Dưới nửa đoạn có mouth=yawn
+dms,cab_9001,56-113,frame_thieu_su_kien,tb,DMS,58 frame mouth=yawn thiếu sự kiện phủ ít nhất một nửa
+dms,cab_9002,80-123,frame_thieu_su_kien,tb,DMS,44 frame eye=closed thiếu sự kiện phủ ít nhất một nửa
+dms,cab_9004,142-159,su_kien_vs_frame,tb,DMS,eye=open trong eyes_closed
+dms,cab_9004,142-159,ear_vs_nhan,tb,Bài 3,"F1 mattrai: eye=open, EAR < 0.135"
+dms,cab_9004,142-159,ear_vs_nhan,tb,Bài 3,"F1 matphai: eye=open, EAR < 0.137"
+dms,cab_9002,160-190,dao_trai_phai,tb,Bài 3,F1: mat
+dms,cab_9002,160-190,dao_trai_phai,tb,Bài 3,F1: longmay
+dms,cab_9003,40-49,trung_point_id,tb,Bài 3,F1: ID điểm lặp
+dms,cab_9003,300-310,occ_va_out,tb,Bài 3,F1: Điểm có cả Occluded và Outside
+oms,8,ann=43,thieu_mat_na,cao,Bài 2,Ghế thiếu mask diagonal
+oms,9,ann=49;48,mat_na_phu_tay,cao,Bài 2,Mask chứa cổ tay 10
+oms,13,ann=73,thieu_mat_na,cao,Bài 2,Ghế thiếu mask diagonal
+oms,10,ann=54,pose_dao_lr,cao,Bài 4,Thứ tự ngang của 7/6
+oms,10,ann=54,pose_dao_lr,cao,Bài 4,Thứ tự ngang của 13/12
+oms,12,ann=69,pose_thieu_scope,cao,Bài 4,"5 điểm Visible, kiểm scope"
+dms,cab_9002,,lech_kich_ban,thap,DMS,"Kỳ vọng {'eyes_closed': 2}, đã gán {'eyes_closed': 1}"
+dms,cab_9004,,lech_kich_ban,thap,DMS,"Kỳ vọng {'eyes_closed': 1}, đã gán {'eyes_closed': 2}"
+oms,1,ann=4,ghe_tre_khong_tre,thap,Bài 1,Ghế trống hay thiếu box trẻ?
+oms,2,ann=13,seat_theo_hong,cao,Bài 1,"Hông ở S4, nhãn S3"
+oms,3,ann=19,seat_theo_hong,cao,Bài 1,"Hông ở S5, nhãn S4"
+oms,13,ann=73,belt_khong_can_cu,cao,Bài 1,"Cả hai vai bị khuất, thiếu dây chéo"
+oms,15,ann=83,ghe_tre_khong_tre,thap,Bài 1,Ghế trống hay thiếu box trẻ?
+oms,16,ann=88,ghe_tre_khong_tre,thap,Bài 1,Ghế trống hay thiếu box trẻ?
+dms,cab_9001,150-151,nhay_diem,thap,Bài 3,F1: Skeleton dịch >10% bề rộng mặt
+dms,cab_9004,260-260,diem_ngoai_hop,thap,Bài 3,F1: Điểm có tọa độ ngoài box mặt
