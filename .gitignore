@@ -11,5 +11,8 @@ __pycache__/
 /report.csv
 /tam/
 /out/
-/local/
+# Allow Day 23 self-assessments; keep other local files private.
+/local/*
 tu_cham_*.csv
+!/local/tu_cham_*.csv
+.DS_Store
