@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Đã thực hành tìm kiếm và thu thập dữ liệu công khai theo các tiêu chí tình huống giao thông.","Rà soát nguồn dữ liệu, giấy phép sử dụng và loại bỏ ảnh trùng lặp."
+Synthetic & domain gap,Day 17–18,2,"Đã thực hành tạo dữ liệu synthetic và tìm hiểu sự khác biệt giữa dữ liệu thật và dữ liệu tổng hợp.","Phân tích sự khác biệt về ánh sáng, hình dạng và bối cảnh để nhận diện domain gap."
+Pipeline & active learning,Day 19,3,"Đã thực hiện quy trình Active Learning qua các vòng, cải thiện mAP50 từ 0,637 lên 0,729.","Phân tích lỗi dự đoán của từng lớp và cải thiện phương pháp lựa chọn mẫu khó."
+Road elements & SVM,Day 20,2,"Đã tham gia kiểm tra chất lượng nhãn polygon, trong đó bản làm việc của nhóm đã khắc phục 7 lỗi INVALID_GEOMETRY.","Nâng cao kỹ năng kiểm tra hình học polygon và đo độ đồng thuận giữa những người gán nhãn."
+Gán nhãn DMS & OMS,Day 21–22,2,"Đã thực hiện gán nhãn và QC DMS với 480 frame trạng thái, 200 điểm Facial Landmark và tham gia thực hành OMS.","Củng cố quy tắc xử lý che khuất, vị trí ghế, dây an toàn và các điểm Pose."
+"Cabin: thu, đồng ý, script QC",Day 23,2,"Đã thực hành sử dụng công cụ Cabin QC trên Windows và phụ trách 18 cờ QC cùng 5 mẫu ngoài cờ thuộc DMS, OMS và hồ sơ.","Hoàn thiện việc đối chiếu dữ liệu gốc với guideline, bổ sung bằng chứng và nâng cao khả năng kiểm duyệt độc lập."
