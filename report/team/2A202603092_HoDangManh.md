@@ -37,4 +37,3 @@ Bảng issue và bảng SP bên dưới ghi nhận các mục em phụ trách. K
 
 I-004 ghi nhận sự kiện eyes_closed chỉ 6 frame, dưới ngưỡng 16 frame; I-060 lại đếm sự kiện đó như một lần nhắm kéo dài ngoài kịch bản. Cần xử lý sự kiện không đạt thời lượng trước khi đếm số lần hành vi. I-069 ghi nhận thiếu box trẻ trên ghế, khác với ghế trống hợp lệ. Ngoài cờ, SP-04 ghi nhận box người S4 #31 cắt cẳng chân, SP-08 và SP-12 ghi nhận box mặt cắt cằm. Em cần đối chiếu ảnh gốc và overlay, xác nhận phần nhìn thấy, đề xuất nới box đúng phạm vi và kiểm lại keyframe lân cận. SP-16 và SP-20 không ghi nhận lỗi hồ sơ trong phạm vi đã rà. Bài học là kiểm thử phần mềm đạt không đồng nghĩa dữ liệu đã sạch; cần kiểm thêm mẫu ngoài cờ và lưu bằng chứng.
 
-Em cần xác nhận lại các kết luận có AI hỗ trợ theo ảnh gốc hoặc hồ sơ và guideline; không coi quyết định trong CSV là bằng chứng kiểm duyệt độc lập. Các mẫu ngoài cờ hiện chưa có ảnh đính kèm trong CSV.
