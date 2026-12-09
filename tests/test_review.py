@@ -1,4 +1,5 @@
 import csv
+import os
 import shutil
 import sys
 import tempfile
@@ -11,6 +12,17 @@ sys.path.insert(0, str(ROOT / "src"))
 from PIL import Image
 from streamlit.testing.v1 import AppTest
 from review_store import REPORT_FIELDS, Reviews, dossier, high_oms, load_flags, progress
+
+
+def link_dir(link, target):
+    """Symlink a directory; on Windows without symlink privilege, use a junction instead."""
+    try:
+        link.symlink_to(target, target_is_directory=True)
+    except OSError:
+        if os.name != "nt":
+            raise
+        import _winapi
+        _winapi.CreateJunction(str(target), str(link))
 
 
 class ReviewTest(unittest.TestCase):
@@ -57,7 +69,7 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(store.status(review),"loi_that")
         self.assertTrue((self.root / review["image"]).is_file())
         self.assertEqual(store.export(self.flags),1)
-        with (self.root/"ket-qua/issue_list.csv").open() as file, (self.root/"mau/issue_list.csv").open() as template:
+        with (self.root/"ket-qua/issue_list.csv").open(encoding="utf-8") as file, (self.root/"mau/issue_list.csv").open(encoding="utf-8-sig") as template:
             exported = csv.DictReader(file)
             self.assertEqual(exported.fieldnames,next(csv.reader(template)))
             self.assertEqual(next(exported)["anh_cat_hoac_toa_do"],review["image"])
@@ -68,7 +80,7 @@ class ReviewTest(unittest.TestCase):
         store.set(key,"decision","can_xem_them")
         self.assertEqual(store.status(store.read()[key]),"can_xem_them")
         self.assertEqual(store.export(self.flags),0)
-        with (self.root/"ket-qua/issue_list.csv").open() as file:
+        with (self.root/"ket-qua/issue_list.csv").open(encoding="utf-8") as file:
             self.assertEqual(list(csv.DictReader(file)),[])
 
     def test_completion_needs_both_conditions(self):
@@ -95,7 +107,7 @@ class ReviewTest(unittest.TestCase):
 
     def test_streamlit_review_and_export_in_temporary_workspace(self):
         # Real source media, disposable report/state/exports. Never write to the student's issue list.
-        (self.root/"lo").symlink_to(ROOT/"lo",target_is_directory=True)
+        link_dir(self.root/"lo", ROOT/"lo")
         (self.root/"src").mkdir()
         app = self.root/"src/kiem_duyet.py"
         shutil.copy(ROOT/"src/kiem_duyet.py",app)

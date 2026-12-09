@@ -121,6 +121,13 @@ Từ thư mục gốc, cài dependency một lần và khởi chạy bằng Pyth
 .venv/bin/python -m streamlit run src/kiem_duyet.py
 ```
 
+Trên Windows, thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`. Nếu chưa có FFmpeg trong PATH, cài thêm OpenCV để trích frame DMS:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt opencv-python
+.\.venv\Scripts\python.exe -m streamlit run src/kiem_duyet.py
+```
+
 Mở [ứng dụng local](http://127.0.0.1:8501). Sau khi cài thư viện, ứng dụng chạy offline bằng CPU và mặc định dùng giao diện tối. Dùng **Settings → Theme** để chọn giao diện khác.
 
 1. Chọn cờ trong hàng đợi. OMS mức cao đứng đầu. Dùng bộ lọc ở thanh bên hoặc mở **Thống kê toàn lô** để xem phân bố.

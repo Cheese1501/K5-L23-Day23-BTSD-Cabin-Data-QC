@@ -89,10 +89,13 @@ class Reviews:
         with (self.root / "mau/issue_list.csv").open(encoding="utf-8-sig", newline="") as template:
             header = next(csv.reader(template))
         target = self.root / "ket-qua/issue_list.csv"
+        # Windows cannot rename or delete a file that is still open, so the temporary
+        # file is closed before it replaces the target or is removed.
         with tempfile.NamedTemporaryFile(mode="w", newline="", encoding="utf-8", dir=target.parent,
                                          delete=False) as f:
             tmp = Path(f.name)
-            try:
+        try:
+            with tmp.open("w", newline="", encoding="utf-8") as f:
                 writer = csv.DictWriter(f, header)
                 writer.writeheader()
                 count = 0
@@ -111,9 +114,9 @@ class Reviews:
                     raise ValueError("Chưa có cờ đã xác nhận đủ thông tin để xuất.")
                 f.flush()
                 os.fsync(f.fileno())
-                tmp.replace(target)
-            finally:
-                tmp.unlink(missing_ok=True)
+            tmp.replace(target)
+        finally:
+            tmp.unlink(missing_ok=True)
         return count
 
 
