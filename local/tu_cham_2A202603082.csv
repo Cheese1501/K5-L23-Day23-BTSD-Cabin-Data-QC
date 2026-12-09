@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,3,"Em xây dựng bộ dữ liệu 200 ảnh từ BDD100K và Wikimedia phục vụ Semantic Image Retrieval.","Rà soát metadata và nguồn gốc dữ liệu."
+Synthetic & domain gap,Day 17–18,2,"Em sử dụng FLUX.1-dev để sinh dữ liệu synthetic và thực nghiệm domain gap cùng augmentation.","Rà lại chất lượng ảnh synthetic và lựa chọn augmentation phù hợp."
+Pipeline & active learning,Day 19,3,"Em triển khai Active Learning qua ba vòng và cải thiện mAP50 từ 0.602 lên 0.696.","Phân tích thêm các mẫu có độ bất định cao."
+Road elements & SVM,Day 20,2,"Em thực hành thu thập video giao thông Việt Nam và trích xuất frame phục vụ gán nhãn.","Ôn lại SVM và kiểm tra chất lượng frame."
+Gán nhãn DMS & OMS,Day 21–22,3,"Em thực hành gán nhãn trạng thái người lái và hành khách đồng thời kiểm tra landmark và annotation.","Rà lại quy tắc occlusion và phạm vi bounding box."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Em phát triển QC Engine đạt 40/40 trên lô luyện và công cụ kiểm duyệt hỗ trợ rà 75 cờ cùng 20 mẫu ngoài cờ.","Cải thiện khả năng phát hiện bounding box thiếu vùng nhìn thấy và xác nhận lại bằng chứng QC."
