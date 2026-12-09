@@ -111,3 +111,21 @@ Xem [checkpoint](CHECKPOINTS.md), [quy định](RULES.md), [hướng dẫn nộp
 Trên form K5, mục cho Day 23 là **L3 · Day23**. Lớp L2 chọn theo hướng dẫn của Coach.
 
 [Góp ý bài lab](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform)
+
+## Kiểm duyệt CAB-B01 bằng Streamlit
+
+Từ thư mục gốc, cài dependency một lần và khởi chạy bằng Python của môi trường ảo. Để trích frame DMS, dùng FFmpeg trong PATH (trên Mac có thể cài bằng `brew install ffmpeg`) hoặc OpenCV đã cài trong cùng môi trường.
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run src/kiem_duyet.py
+```
+
+Mở [ứng dụng local](http://127.0.0.1:8501). Sau khi cài thư viện, ứng dụng chạy offline bằng CPU và mặc định dùng giao diện tối. Dùng **Settings → Theme** để chọn giao diện khác.
+
+1. Chọn cờ trong hàng đợi. OMS mức cao đứng đầu. Dùng bộ lọc ở thanh bên hoặc mở **Thống kê toàn lô** để xem phân bố.
+2. Với DMS, video mở ở giây chứa frame đã chọn. Thanh **Frame kiểm tra** trích đúng frame và hiển thị box, điểm mặt, EAR từng mắt và MAR. Với OMS, bật/tắt nhãn để so ảnh gốc với mask, box, pose và vùng ghế. Viền trắng đánh dấu các annotation của cờ.
+3. Chọn **Đính kèm ảnh đang xem** để lưu PNG ở `ket-qua/issue/`, hoặc ghi tọa độ và quan sát. Với hồ sơ, ghi tên bảng, khóa dòng và cột vào ô bằng chứng. Điền điều khoản guideline, người xử lý, hành động và chọn quyết định. Bản nháp tự lưu khi rời ô nhập. Mở lại ứng dụng để tiếp tục từ dữ liệu ở `local/CAB-B01-reviews.sqlite3`.
+4. **Xuất issue_list.csv** ghi lại `ket-qua/issue_list.csv` theo header của mẫu trường. Mỗi cờ có quyết định **Lỗi thật** hoặc **Cờ nhầm** kèm đủ thông tin được xuất một dòng. Quyết định **Cần xem thêm** được lưu trong hàng đợi. Hai bộ đếm theo dõi mốc 20 cờ và toàn bộ OMS mức cao, kể cả khi đang lọc. Có thể xuất tiến độ giữa chừng và xuất lại sau khi sửa.
+
+Chạy bộ kiểm thử bằng `.venv/bin/python -m unittest discover -s tests -v`. Kiểm thử thao tác duyệt, đính kèm và xuất CSV sử dụng thư mục tạm riêng.

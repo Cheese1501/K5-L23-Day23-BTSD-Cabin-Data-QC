@@ -8,13 +8,15 @@ Cần: pillow; đọc frame video dùng opencv-python (nếu có) hoặc ffmpeg;
 Mẹo: lưu ảnh cắt (crop) vùng lỗi vào thư mục issue/ để đính kèm danh sách issue.
 """
 import argparse, csv, json, os, subprocess
+from functools import lru_cache
 from io import BytesIO
 from collections import defaultdict
 from PIL import Image, ImageDraw, ImageFont
 from cabin_chuan import ear_mat, mar, SKELETON
 
+@lru_cache(maxsize=8)
 def font(sz):
-    for p in ("DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "arial.ttf"):
+    for p in ("DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf", "arial.ttf"):
         try: return ImageFont.truetype(p, sz)
         except OSError: pass
     return ImageFont.load_default()
@@ -23,13 +25,29 @@ MAU = {"person": (255, 140, 40), "child_seat": (80, 200, 255), "item": (255, 230
 
 def xem_oms(lo, img_id):
     img_id = int(img_id)
-    d = json.load(open(os.path.join(lo, "oms", "instances_default.json"), encoding="utf-8"))
+    with open(os.path.join(lo, "oms", "instances_default.json"), encoding="utf-8") as f:
+        d = json.load(f)
     ten = {c["id"]: c["name"] for c in d["categories"]}
     im_info = next(i for i in d["images"] if i["id"] == img_id)
-    im = Image.open(os.path.join(lo, "oms", "anh", im_info["file_name"])).convert("RGB")
-    ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); do = ImageDraw.Draw(ov)
-    dr = ImageDraw.Draw(im); f = font(18)
     anns = [a for a in d["annotations"] if a["image_id"] == img_id]
+    pose = defaultdict(list)
+    with open(os.path.join(lo, "oms", "pose_points.csv"), encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if int(row["image_id"]) == img_id:
+                pose[row["person_ann_id"]].append(row)
+    im = render_oms(os.path.join(lo, "oms", "anh", im_info["file_name"]), anns, ten, pose)
+    out = f"xem_oms_{img_id}.png"; im.save(out); print("->", out)
+
+
+def render_oms(path, anns, ten, pose, seats=None, selected=()):
+    with Image.open(path) as source:
+        im = source.convert("RGB")
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    do = ImageDraw.Draw(ov)
+    f = font(18)
+    for name, bounds in (seats or {}).items():
+        do.rectangle(bounds, outline=(95, 207, 255, 190), width=2)
+        do.text((bounds[0]+4, bounds[1]+4), name, font=f, fill="white", stroke_width=2, stroke_fill="black")
     for a in anns:
         c = ten[a["category_id"]]
         if c == "seatbelt":
@@ -44,12 +62,20 @@ def xem_oms(lo, img_id):
         txt = f"#{a['id']} {c} {at.get('seat','?')}"
         if c == "person": txt += f" {at.get('age','?')} {at.get('belt','?')}"
         dr.text((x + 3, y + 3), txt, fill=MAU[c], font=f)
-    pose = defaultdict(list)
-    for r in csv.DictReader(open(os.path.join(lo, "oms", "pose_points.csv"), encoding="utf-8")):
-        if int(r["image_id"]) == img_id: pose[r["person_ann_id"]].append(r)
+    # The selected annotation gets a white outer box, including seatbelt masks.
+    for a in anns:
+        if a["id"] in selected:
+            x, y, w, h = a["bbox"]
+            dr.rectangle((x-2, y-2, x+w+2, y+h+2), outline="white", width=2)
     for pid, pts in pose.items():
+        coords = {int(r["point"]): (float(r["x"]), float(r["y"])) for r in pts
+                  if r["x"] and r["y"] and r["outside"] == "0"}
+        for a, b in ((1,2),(1,3),(2,4),(3,5),(6,7),(6,8),(8,10),(7,9),(9,11),
+                     (6,12),(7,13),(12,13),(12,14),(14,16),(13,15),(15,17)):
+            if a in coords and b in coords:
+                dr.line([coords[a], coords[b]], fill=(200,210,215), width=2)
         for r in pts:
-            if r["x"] == "": continue
+            if int(r["point"]) not in coords: continue
             x, y = float(r["x"]), float(r["y"]); p = int(r["point"])
             col = (60, 255, 120) if p % 2 else (255, 80, 80)          # lẻ = L (xanh), chẵn = R (đỏ)
             if p == 1: col = (255, 255, 255)
@@ -58,7 +84,7 @@ def xem_oms(lo, img_id):
             dr.text((x + 6, y - 8), str(p), fill=col, font=font(14))
         if pts and pts[0]["scope"]: dr.text((10, 40), f"#{pid}: {pts[0]['scope']}", fill=(255, 255, 0), font=f)
     dr.text((10, im.size[1] - 26), "pose: xanh = L (số lẻ, trái ảnh)   đỏ = R (số chẵn)   vòng rỗng = Occluded", fill=(255, 255, 255), font=f)
-    out = f"xem_oms_{img_id}.png"; im.save(out); print("->", out)
+    return im
 
 def doc_frame(video, frame):
     if frame < 0:
@@ -93,11 +119,20 @@ def doc_frame(video, frame):
 def xem_dms(lo, clip, frame):
     frame = int(frame)
     im = doc_frame(os.path.join(lo, "dms", "video", clip + ".mp4"), frame)
+    with open(os.path.join(lo, "dms", "frames.csv"), encoding="utf-8") as f:
+        fr = next(r for r in csv.DictReader(f) if r["clip"] == clip and int(r["frame"]) == frame)
+    with open(os.path.join(lo, "dms", "face_points.csv"), encoding="utf-8") as f:
+        points = [r for r in csv.DictReader(f) if r["clip"] == clip and int(r["frame"]) == frame]
+    im = render_dms(im, fr, points)
+    out = f"xem_{clip}_f{frame}.png"; im.save(out); print("->", out)
+
+
+def render_dms(im, fr, points):
     dr = ImageDraw.Draw(im); f = font(20)
-    fr = next(r for r in csv.DictReader(open(os.path.join(lo, "dms", "frames.csv"), encoding="utf-8")) if r["clip"] == clip and int(r["frame"]) == frame)
     dr.rectangle([float(fr["face_x1"]), float(fr["face_y1"]), float(fr["face_x2"]), float(fr["face_y2"])], outline=(80, 200, 255), width=2)
-    for r in csv.DictReader(open(os.path.join(lo, "dms", "face_points.csv"), encoding="utf-8")):
-        if r["clip"] != clip or int(r["frame"]) != frame or r["x"] == "": continue
+    for r in points:
+        if not r["x"] or not r["y"] or r["outside"] == "1":
+            continue
         x, y = float(r["x"]), float(r["y"]); p = int(r["point_id"])
         col = (60, 255, 120) if r["skeleton"].endswith("trai") else ((255, 80, 80) if r["skeleton"].endswith("phai") else (255, 230, 60))
         if r["occluded"] == "1": dr.ellipse([x - 4, y - 4, x + 4, y + 4], outline=col, width=2)
@@ -105,7 +140,7 @@ def xem_dms(lo, clip, frame):
         dr.text((x + 4, y - 12), str(p), fill=col, font=font(12))
     dr.text((10, 44), f"eye={fr['eye']} mouth={fr['mouth']} head={fr['head']} gaze={fr['gaze']}", fill=(255, 255, 0), font=f)
     dr.text((10, im.size[1] - 30), "xanh = ...trai (trái ẢNH)   đỏ = ...phai   vàng = mũi, môi   vòng rỗng = Occluded", fill=(255, 255, 255), font=f)
-    out = f"xem_{clip}_f{frame}.png"; im.save(out); print("->", out)
+    return im
 
 def xem_ear(lo, clip):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt

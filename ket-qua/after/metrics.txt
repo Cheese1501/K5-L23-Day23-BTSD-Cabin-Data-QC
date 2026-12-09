@@ -1,0 +1,44 @@
+Cờ: 50 | trúng riêng biệt: 31 | trùng: 13 | cờ nhầm: 6
+Bắt buộc: precision 96.3%, recall 100.0% (26/26)
+Điểm script bắt buộc: 40/40
+Điểm cộng: precision 50.0%, recall 100.0% (5/5)
+
+Recall theo loại lỗi:
+  bat_buoc dms dao_trai_phai: 1/1
+  bat_buoc dms end_nho_hon_start: 1/1
+  bat_buoc dms ngap_lech: 1/1
+  bat_buoc dms nham_khong_su_kien: 1/1
+  bat_buoc dms nhan_mat_sai: 1/1
+  bat_buoc dms occ_va_out: 1/1
+  bat_buoc dms su_kien_qua_ngan: 1/1
+  bat_buoc dms trung_point_id: 1/1
+  bat_buoc hoso gps: 1/1
+  bat_buoc hoso o_thieu: 3/3
+  bat_buoc hoso phieu_da_rut: 1/1
+  bat_buoc hoso phieu_thieu_muc: 1/1
+  bat_buoc hoso ro_ri_nguoi: 1/1
+  bat_buoc hoso synth_trong_test: 2/2
+  bat_buoc hoso ten_that: 1/1
+  bat_buoc hoso thieu_phieu: 1/1
+  bat_buoc oms mask_phu_tay: 1/1
+  bat_buoc oms pose_dao_lr: 1/1
+  bat_buoc oms pose_thieu_scope: 1/1
+  bat_buoc oms that_day_khong_mask: 1/1
+  bat_buoc oms thieu_thuoc_tinh: 1/1
+  bat_buoc oms tre_ghe_lai: 1/1
+  bat_buoc oms trung_ghe: 1/1
+  diem_cong dms diem_ngoai_hop: 1/1
+  diem_cong dms nhay_diem: 1/1
+  diem_cong oms belt_doan: 1/1
+  diem_cong oms seat_theo_dau: 1/1
+  diem_cong oms thieu_tre: 1/1
+
+Lỗi bỏ lọt:
+
+Ca hợp lệ bị cờ nhầm:
+  CAB-L01-029: ghế trẻ em trống (1 cờ)
+Cờ không khớp đáp án nào: 5
+  dms lech_kich_ban: 2
+  oms thieu_mat_na: 1
+  oms ghe_tre_khong_tre: 1
+  oms seat_theo_hong: 1
