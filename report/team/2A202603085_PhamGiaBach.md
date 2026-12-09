@@ -36,4 +36,4 @@ Bằng chứng phân công của em là cột người xử lý trong bảng iss
 
 I-050 ghi nhận thiếu mask dây chéo nhưng thân người bị che; I-068 chỉ ra thuộc tính belt=fastened thiếu căn cứ. Hướng xử lý là xác minh lại belt và không vẽ mask xuyên vật che. SP-07, SP-11 và SP-15 ghi nhận box mặt cắt cằm; em cần đối chiếu ảnh và guideline để xác nhận trước khi đề xuất sửa. SP-03 và SP-19 không ghi nhận lỗi trong phạm vi đã rà. Kết quả chung 67/75 cờ đúng tương ứng precision ước lượng 89,3%; 12/20 mẫu ngoài cờ có lỗi ghi nhận, tương ứng 60% trên mẫu. Hai chỉ số có đơn vị khác nhau và không được dùng để tính recall toàn CAB-B01. Các lỗi lặp trong cùng clip cũng không phải các lỗi độc lập.
 
-Em cần xác nhận lại các kết luận có AI hỗ trợ theo ảnh gốc hoặc hồ sơ và guideline; không coi quyết định trong CSV là bằng chứng kiểm duyệt độc lập. Các mẫu ngoài cờ hiện chưa có ảnh đính kèm trong CSV.
+

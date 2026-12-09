@@ -37,4 +37,4 @@ Các commit 605c3c7 và 1c7553a ghi nhận phần engine, công cụ và test tr
 
 Qua I-036, I-040 và I-041, cùng đoạn frame 92–109 của cab_1004 có ba cờ dẫn đến một việc sửa nhãn mắt. Khi tổng hợp, cần gom theo nguyên nhân để không đếm hoặc sửa trùng. I-064 và I-072 lại là ghế trẻ em trống hợp lệ, không cần thêm box người. Trong mẫu ngoài cờ, SP-01 ghi nhận box người S4 #174 cắt cẳng chân và SP-09, SP-13 ghi nhận box mặt cắt cằm. Em cần đối chiếu ảnh gốc, overlay và guideline trước khi xác nhận, rồi đề xuất nới box đến hết phần nhìn thấy và rà các keyframe liên quan. Các quy tắc hiện tại chưa kiểm được độ bao phủ thực tế của box; em đề xuất bổ sung kiểm tra theo ảnh, không suy ra recall toàn lô từ 20 mẫu.
 
-Em cần xác nhận lại các kết luận có AI hỗ trợ theo ảnh gốc hoặc hồ sơ và guideline; không coi quyết định trong CSV là bằng chứng kiểm duyệt độc lập. Các mẫu ngoài cờ hiện chưa có ảnh đính kèm trong CSV.
+

@@ -48,4 +48,3 @@ Phần script không thấy được: phiếu có chữ ký thật hay không, v
 
 I-039 ghi nhận EAR trái thấp nhưng mắt vẫn mở qua kính tại frame 154, 162 và 171. Cần đối chiếu hình ảnh trước khi đổi state, không chỉ dựa vào EAR. I-005 và I-063 cùng liên quan đến người #18 ghi S5 nhưng hông ở S4; ảnh minh chứng I-005 giúp kiểm lại vị trí ghế và tránh sửa hai lần. SP-06, SP-10, SP-14 ghi nhận box mặt cắt cằm dù các điểm landmark có thể nằm trong box. Em cần so ảnh gốc với overlay và quy định rectangle track quanh mặt để xác nhận phạm vi cần sửa; SP-02 và SP-18 không ghi nhận lỗi trong phạm vi đã rà. Bài học là guideline và hình ảnh phải được dùng đồng thời để phân biệt lỗi thật với cờ nhầm.
 
-Em cần xác nhận lại các kết luận có AI hỗ trợ theo ảnh gốc hoặc hồ sơ và guideline; không coi quyết định trong CSV là bằng chứng kiểm duyệt độc lập. Các mẫu ngoài cờ hiện chưa có ảnh đính kèm trong CSV.
